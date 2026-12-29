@@ -17,6 +17,7 @@ function init() {
 
   el('newPuzzleBtn').addEventListener('click', newPuzzle);
   el('submitBtn').addEventListener('click', submitAnswer);
+  el('showAnswerBtn').addEventListener('click', showAnswer);
   el('answerInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitAnswer(); }
   });
@@ -67,7 +68,10 @@ function newPuzzle() {
   el('answerInput').value = '';
   el('answerInput').disabled = false;
   el('submitBtn').disabled = false;
+  el('showAnswerBtn').disabled = false;
   el('resultPanel').classList.add('hidden');
+  el('answerReveal').classList.add('hidden');
+  el('answerReveal').innerHTML = '';
 
   startTime = Date.now();
   clearInterval(timerInterval);
@@ -93,7 +97,8 @@ function submitAnswer() {
   solvedCount += 1;
   el('sessionScore').textContent = sessionScore;
   el('solvedCount').textContent = solvedCount;
-  recordGamePlayed();
+  // Streak only advances on an actual win; lifetime games always counts the attempt.
+  recordSubmission(result.passed);
   renderStreakBadge();
 
   el('answerInput').disabled = true;
@@ -107,8 +112,22 @@ function submitAnswer() {
     <div class="result-row"><span>Exam score</span><strong>${result.examScore} / ${currentPuzzle.points}</strong></div>
     ${result.timingBonusApplies ? `<div class="result-row"><span>Timing bonus (2×(600−sec), ${elapsed}s)</span><strong>+${result.timingBonus}</strong></div>` : ''}
     <div class="result-row result-total"><span>Total</span><strong>${result.total}</strong></div>
-    <div class="result-answer"><span class="given-label">Correct plaintext:</span> "${escapeHtml(result.correctAnswer)}" — ${escapeHtml(currentPuzzle.author)}</div>
   `;
+}
+
+// Reveals the correct plaintext without grading the puzzle — never touches the
+// streak, lifetime games, session score, or "puzzles tried" count.
+function showAnswer() {
+  if (!currentPuzzle) return;
+  clearInterval(timerInterval);
+
+  const reveal = el('answerReveal');
+  reveal.classList.remove('hidden');
+  reveal.innerHTML = `<span class="given-label">Answer:</span> "${escapeHtml(currentPuzzle.correctAnswer)}" — ${escapeHtml(currentPuzzle.author)}`;
+
+  el('answerInput').disabled = true;
+  el('submitBtn').disabled = true;
+  el('showAnswerBtn').disabled = true;
 }
 
 // ---------- Resource sheet (side drawer) ----------

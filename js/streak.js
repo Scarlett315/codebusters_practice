@@ -33,32 +33,36 @@ function getStreakState() {
   return {
     streak: Number.isFinite(streak) ? streak : 0,
     lifetimeGames: Number.isFinite(lifetimeGames) ? lifetimeGames : 0,
-    lastPlayed: getCookie('lastPlayed')
+    // date (YYYY-MM-DD) of the most recent WIN, not just the most recent play —
+    // the streak only tracks days with at least one correct solve.
+    lastWinDate: getCookie('lastWinDate')
   };
 }
 
-// Call once per puzzle attempt submitted (win or lose — "games played", like the
-// session's solvedCount). Updates and persists the streak + lifetime count, returning
-// the new state.
-function recordGamePlayed() {
+// Call once per graded submission (never for a revealed/given-up answer).
+// `won` reflects whether that submission passed (<=2 errors, same bar as scoring).
+// Lifetime games always increments; the streak only advances on a win.
+function recordSubmission(won) {
   const state = getStreakState();
-  const now = new Date();
-  const today = localDateString(now);
-  const yesterday = localDateString(new Date(now.getTime() - 24 * 60 * 60 * 1000));
-
   state.lifetimeGames += 1;
 
-  if (state.lastPlayed === today) {
-    // already played today — streak already accounted for, don't double count
-  } else if (state.lastPlayed === yesterday) {
-    state.streak += 1;
-  } else {
-    state.streak = 1; // first game ever, or a gap of 2+ days broke the streak
+  if (won) {
+    const now = new Date();
+    const today = localDateString(now);
+    const yesterday = localDateString(new Date(now.getTime() - 24 * 60 * 60 * 1000));
+
+    if (state.lastWinDate === today) {
+      // already won today — streak already accounted for, don't double count
+    } else if (state.lastWinDate === yesterday) {
+      state.streak += 1;
+    } else {
+      state.streak = 1; // first win ever, or a gap of 2+ days broke the streak
+    }
+    state.lastWinDate = today;
+    setCookie('lastWinDate', state.lastWinDate);
   }
-  state.lastPlayed = today;
 
   setCookie('streak', state.streak);
   setCookie('lifetimeGames', state.lifetimeGames);
-  setCookie('lastPlayed', state.lastPlayed);
   return state;
 }

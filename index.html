@@ -18,7 +18,6 @@
         <button id="themeToggle" class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
       </div>
       <h1>🔐 CipherDle</h1>
-      <p class="subtitle">Science Olympiad Codebusters practice — pick a cipher, decode the quote.</p>
     </header>
 
     <div class="toolbar">
@@ -58,10 +57,14 @@
 
       <div class="answer-row">
         <textarea id="answerInput" rows="3" placeholder="Type your decoded plaintext here…"></textarea>
-        <button id="submitBtn" class="btn btn-primary">Submit</button>
+        <div class="answer-buttons">
+          <button id="showAnswerBtn" class="btn btn-ghost">👀 Show Answer</button>
+          <button id="submitBtn" class="btn btn-primary">Submit</button>
+        </div>
       </div>
 
       <div id="resultPanel" class="result-panel hidden"></div>
+      <div id="answerReveal" class="answer-reveal hidden"></div>
     </main>
 
     <footer>
