@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CipherDle — Codebusters Practice</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div id="streakBadge" class="streak-badge" title="Daily streak & lifetime games played">
+          <span>🔥 <strong id="streakDays">0</strong></span>
+          <span>🎮 <strong id="lifetimeGamesCount">0</strong></span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+      </div>
+      <h1>🔐 CipherDle</h1>
+      <p class="subtitle">Science Olympiad Codebusters practice — pick a cipher, decode the quote.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="control">
+        <label for="cipherType">Cipher</label>
+        <select id="cipherType"></select>
+      </div>
+      <div class="control">
+        <label>Difficulty</label>
+        <div class="difficulty-toggle">
+          <label class="radio-pill"><input type="radio" name="difficulty" value="easy" checked><span>Easy</span></label>
+          <label class="radio-pill"><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+        </div>
+      </div>
+      <button id="newPuzzleBtn" class="btn btn-primary">🔄 New Puzzle</button>
+      <button id="resourceSheetBtn" class="btn btn-secondary">📋 Resource Sheet</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat"><span class="stat-value" id="sessionScore">0</span><span class="stat-label">Session Score</span></div>
+      <div class="stat"><span class="stat-value" id="solvedCount">0</span><span class="stat-label">Puzzles Tried</span></div>
+      <div class="stat"><span class="stat-value" id="timer">00:00</span><span class="stat-label">Time</span></div>
+    </div>
+
+    <main class="puzzle-card">
+      <div class="puzzle-header">
+        <span id="puzzleTypeLabel" class="puzzle-type"></span>
+        <span id="puzzleDiffLabel" class="badge badge-easy"></span>
+        <span id="puzzlePoints" class="points"></span>
+      </div>
+
+      <div id="givens" class="givens"></div>
+
+      <div class="cipher-box">
+        <div id="cipherText" class="cipher-text"></div>
+      </div>
+
+      <div class="answer-row">
+        <textarea id="answerInput" rows="3" placeholder="Type your decoded plaintext here…"></textarea>
+        <button id="submitBtn" class="btn btn-primary">Submit</button>
+      </div>
+
+      <div id="resultPanel" class="result-panel hidden"></div>
+    </main>
+
+    <footer>
+      <p>Quotes sourced from the English_Quotes dataset. Scoring follows the Codebusters official-rules error/bonus formulas (practice-site approximation). See <code>README.md</code> for design notes and omissions.</p>
+    </footer>
+  </div>
+
+  <aside id="resourceDrawer" class="side-drawer">
+    <div class="drawer-inner">
+      <div class="modal-header">
+        <h2>📋 Resource Sheet</h2>
+        <button id="closeResourceSheet" class="btn btn-icon">✕</button>
+      </div>
+      <div class="res-tabs">
+        <button class="resTab active" data-tab="morse">Morse Code</button>
+        <button class="resTab" data-tab="freq">Letter Frequencies</button>
+        <button class="resTab" data-tab="porta">Porta Table</button>
+        <button class="resTab" data-tab="bacon">Baconian</button>
+      </div>
+      <div class="res-body">
+        <div id="res-morse" class="resPanel"></div>
+        <div id="res-freq" class="resPanel hidden"></div>
+        <div id="res-porta" class="resPanel hidden"></div>
+        <div id="res-bacon" class="resPanel hidden"></div>
+      </div>
+    </div>
+  </aside>
+  </div>
+
+  <script src="js/quotes-data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/streak.js"></script>
+  <script src="js/resources.js"></script>
+  <script src="js/ciphers.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
